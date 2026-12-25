@@ -706,7 +706,7 @@
   }
 
   /* ========================================================================
-     7. CALENDAR (.ICS), COPY LOCATION & NATIVE MOBILE SHARE
+     7. CALENDAR (.ICS) DOWNLOAD
      ======================================================================== */
   function initUtilities() {
     // Apple / iOS / Outlook Calendar (.ics) Instant Download
@@ -716,22 +716,22 @@
         const icsLines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//Noby & Asmaa Wedding//AR',
+          'PRODID:-//Noby & Asma Wedding//AR',
           'CALSCALE:GREGORIAN',
           'METHOD:PUBLISH',
           'BEGIN:VEVENT',
-          'UID:noby-asmaa-wedding-20270103@leciel',
+          'UID:noby-asma-wedding-20270103@leciel',
           'DTSTAMP:20261225T110000Z',
           'DTSTART:20270103T180000Z',
           'DTEND:20270103T220000Z',
-          'SUMMARY:حفل زفاف نوبي وأسماء ✨',
-          'DESCRIPTION:نتشرف بحضوركم حفل زفاف نوبي وأسماء يوم الأحد ٣ يناير ٢٠٢٧ الساعة ٨:٠٠ مساءً في قاعة لوسيال - جزيرة المعادي. رابط الموقع: https://maps.app.goo.gl/B5Upn4XjvGpvwEhc7?g_st=ic',
+          'SUMMARY:حفل زفاف نوبي وأسما ✨',
+          'DESCRIPTION:نتشرف بحضوركم حفل زفاف نوبي وأسما يوم الأحد ٣ يناير ٢٠٢٧ الساعة ٨:٠٠ مساءً في قاعة لوسيال - جزيرة المعادي. رابط الموقع: https://maps.app.goo.gl/B5Upn4XjvGpvwEhc7?g_st=ic',
           'LOCATION:قاعة لوسيال - جزيرة المعادي، كورنيش المعادي، القاهرة',
           'GEO:29.96633;31.23875',
           'BEGIN:VALARM',
           'TRIGGER:-PT2H',
           'ACTION:DISPLAY',
-          'DESCRIPTION:تذكير: حفل زفاف نوبي وأسماء بعد ساعتين في قاعة لوسيال - جزيرة المعادي ✨',
+          'DESCRIPTION:تذكير: حفل زفاف نوبي وأسما بعد ساعتين في قاعة لوسيال - جزيرة المعادي ✨',
           'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR',
@@ -740,62 +740,12 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'Noby-Asmaa-Wedding-2027.ics';
+        link.download = 'Noby-Asma-Wedding-2027.ics';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('تم حفظ الموعد في التقويم بنجاح ✨');
-      });
-    }
-
-    // Copy Google Maps Location Link
-    const copyBtn = document.getElementById('copy-location-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(CONFIG.googleMapsUrl);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = CONFIG.googleMapsUrl;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          showToast('تم نسخ رابط القاعة بنجاح ✨');
-        } catch (_) {
-          showToast('اضغط على زر خرائط جوجل للوصول مباشرة');
-        }
-      });
-    }
-
-    // Native Share Invitation (WhatsApp / iOS Share Sheet / Android)
-    const shareBtn = document.getElementById('share-invite-btn');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', async () => {
-        const shareData = {
-          title: 'دعوة زفاف نوبي & أسماء ✨',
-          text: `نتشرف بدعوتكم لحضور حفل زفاف نوبي وأسماء يوم الأحد ٣ يناير ٢٠٢٧ الساعة ٨:٠٠ مساءً في ${CONFIG.venueName} ✨`,
-          url: window.location.href,
-        };
-        if (navigator.share) {
-          try {
-            await navigator.share(shareData);
-          } catch (_) {
-            // User dismissed native share sheet
-          }
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          try {
-            await navigator.clipboard.writeText(window.location.href);
-            showToast('تم نسخ رابط الدعوة للمشاركة ✨');
-          } catch (_) {
-            showToast('انسخ رابط الصفحة من المتصفح للمشاركة');
-          }
-        }
       });
     }
   }
