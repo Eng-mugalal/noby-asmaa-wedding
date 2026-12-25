@@ -819,7 +819,7 @@ body.gate-locked {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
   margin-block: 4px 18px;
 }
 
@@ -828,7 +828,7 @@ body.gate-locked {
   font-family: var(--font-script);
   font-size: clamp(3.6rem, 16vw, 5.75rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.15;
   padding-inline: 16px;
   background: linear-gradient(
     115deg,
@@ -847,8 +847,13 @@ body.gate-locked {
   animation: liquidGoldFlow 6.5s ease-in-out infinite;
 }
 
+.name-groom {
+  margin-bottom: 2px;
+}
+
 .name-bride {
   animation-delay: -3.2s;
+  margin-top: -16px;
 }
 
 @keyframes liquidGoldFlow {
@@ -857,7 +862,8 @@ body.gate-locked {
 }
 
 .rings-emblem {
-  margin-block: -6px;
+  margin-top: -4px;
+  margin-bottom: -14px;
   display: flex;
   align-items: center;
   justify-content: center;
