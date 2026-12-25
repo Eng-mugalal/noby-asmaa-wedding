@@ -853,7 +853,7 @@ body.gate-locked {
 
 .name-bride {
   animation-delay: -3.2s;
-  margin-top: -16px;
+  margin-top: 0;
 }
 
 @keyframes liquidGoldFlow {
@@ -863,7 +863,7 @@ body.gate-locked {
 
 .rings-emblem {
   margin-top: -4px;
-  margin-bottom: -14px;
+  margin-bottom: -10px;
   display: flex;
   align-items: center;
   justify-content: center;
