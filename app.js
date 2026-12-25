@@ -7,8 +7,8 @@
   'use strict';
 
   const CONFIG = {
-    // Sunday, 3 January 2027 — 6:00 PM Cairo Time (UTC+02:00)
-    weddingISO: '2027-01-03T18:00:00+02:00',
+    // Sunday, 3 January 2027 — 7:00 PM Cairo Time (UTC+02:00)
+    weddingISO: '2027-01-03T19:00:00+02:00',
     googleMapsUrl: 'https://maps.app.goo.gl/B5Upn4XjvGpvwEhc7?g_st=ic',
     venueName: 'قاعة لوسيال — جزيرة المعادي',
     venueAddress: 'كورنيش المعادي، أمام مستشفى المعادي العسكري، القاهرة',
@@ -722,10 +722,10 @@
           'BEGIN:VEVENT',
           'UID:noby-asma-wedding-20270103@leciel',
           'DTSTAMP:20261225T110000Z',
-          'DTSTART:20270103T160000Z',
-          'DTEND:20270103T200000Z',
+          'DTSTART:20270103T170000Z',
+          'DTEND:20270103T210000Z',
           'SUMMARY:حفل زفاف نوبي وأسما ✨',
-          'DESCRIPTION:نتشرف بحضوركم حفل زفاف نوبي وأسما يوم الأحد ٣ يناير ٢٠٢٧ الساعة ٦:٠٠ مساءً في قاعة لوسيال - جزيرة المعادي. رابط الموقع: https://maps.app.goo.gl/B5Upn4XjvGpvwEhc7?g_st=ic',
+          'DESCRIPTION:نتشرف بحضوركم حفل زفاف نوبي وأسما يوم الأحد ٣ يناير ٢٠٢٧ الساعة ٧:٠٠ مساءً في قاعة لوسيال - جزيرة المعادي. رابط الموقع: https://maps.app.goo.gl/B5Upn4XjvGpvwEhc7?g_st=ic',
           'LOCATION:قاعة لوسيال - جزيرة المعادي، كورنيش المعادي، القاهرة',
           'GEO:29.96633;31.23875',
           'BEGIN:VALARM',
